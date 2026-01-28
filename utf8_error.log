@@ -1,0 +1,192 @@
+﻿node.exe : npm warn Unknown user config "python". This 
+will stop working in the next major version of npm.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn U 
+   nknow...version of npm.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn Unknown user config 
+"scripts-prepend-node-path". This will stop working in 
+the next major version of npm.
+npm warn deprecated inflight@1.0.6: This module is not 
+supported, and leaks memory. Do not use it. Check out 
+lru-cache if you want a good and tested way to coalesce 
+async requests by a key value, which is much more 
+comprehensive and powerful.
+npm warn deprecated @npmcli/move-file@2.0.1: This 
+functionality has been moved to @npmcli/fs
+npm warn deprecated read-package-json@6.0.4: This 
+package is no longer supported. Please use 
+@npmcli/package-json instead.
+npm warn deprecated 
+@babel/plugin-proposal-unicode-property-regex@7.18.6: 
+This proposal has been merged to the ECMAScript 
+standard and thus this plugin is no longer maintained. 
+Please use 
+@babel/plugin-transform-unicode-property-regex instead.
+npm warn deprecated npmlog@6.0.2: This package is no 
+longer supported.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior 
+to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Glob versions prior to 
+v9 are no longer supported
+npm warn deprecated glob@8.1.0: Glob versions prior to 
+v9 are no longer supported
+npm warn deprecated whatwg-encoding@1.0.5: Use 
+@exodus/bytes instead for a more spec-conformant and 
+faster implementation
+npm warn deprecated abab@2.0.6: Use your platform's 
+native atob() and btoa() methods instead
+npm warn deprecated @babel/plugin-proposal-async-generat
+or-functions@7.20.7: This proposal has been merged to 
+the ECMAScript standard and thus this plugin is no 
+longer maintained. Please use 
+@babel/plugin-transform-async-generator-functions 
+instead.
+npm warn deprecated are-we-there-yet@3.0.1: This 
+package is no longer supported.
+npm warn deprecated domexception@2.0.1: Use your 
+platform's native DOMException instead
+npm warn deprecated w3c-hr-time@1.0.2: Use your 
+platform's native performance.now() and 
+performance.timeOrigin.
+npm warn deprecated gauge@4.0.4: This package is no 
+longer supported.
+npm warn deprecated @wessberg/ts-evaluator@0.0.27: this 
+package has been renamed to ts-evaluator. Please 
+install ts-evaluator instead
+npm warn deprecated tar@6.2.1: Old versions of tar are 
+not supported, and contain widely publicized security 
+vulnerabilities, which have been fixed in the current 
+version. Please update. Support for old versions may be 
+purchased (at exhorbitant rates) by contacting i@izs.me
+npm error code 1
+npm error path D:\SEFTSTUDY\Angular\angular-starter-proj
+ect\node_modules\esbuild
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c 
+node install.js
+npm error node:internal/errors:998
+npm error   const err = new Error(message);
+npm error               ^
+npm error
+npm error Error: Command failed: C:\Program 
+Files\nodejs\node.exe D:\SEFTSTUDY\Angular\angular-start
+er-project\node_modules\esbuild\bin\esbuild --version
+npm error node:child_process:964
+npm error     throw err;
+npm error     ^
+npm error 
+npm error <ref *1> Error: spawnSync D:\SEFTSTUDY\Angular
+\angular-starter-project\node_modules\@esbuild\win32-x64
+\esbuild.exe UNKNOWN
+npm error     at Object.spawnSync 
+(node:internal/child_process:1103:20)
+npm error     at spawnSync (node:child_process:911:24)
+npm error     at Object.execFileSync 
+(node:child_process:954:15)
+npm error     at Object.<anonymous> (D:\SEFTSTUDY\Angula
+r\angular-starter-project\node_modules\esbuild\bin\esbui
+ld:220:28)
+npm error     at Module._compile 
+(node:internal/modules/cjs/loader:1803:14)
+npm error     at Object..js 
+(node:internal/modules/cjs/loader:1934:10)
+npm error     at Module.load 
+(node:internal/modules/cjs/loader:1524:32)
+npm error     at Module._load 
+(node:internal/modules/cjs/loader:1326:12)
+npm error     at TracingChannel.traceSync 
+(node:diagnostics_channel:328:14)
+npm error     at wrapModuleLoad 
+(node:internal/modules/cjs/loader:245:24) {
+npm error   errno: -4094,
+npm error   code: 'UNKNOWN',
+npm error   syscall: 'spawnSync D:\\SEFTSTUDY\\Angular\\
+angular-starter-project\\node_modules\\@esbuild\\win32-x
+64\\esbuild.exe',
+npm error   path: 'D:\\SEFTSTUDY\\Angular\\angular-start
+er-project\\node_modules\\@esbuild\\win32-x64\\esbuild.e
+xe',
+npm error   spawnargs: [ '--version' ],
+npm error   error: [Circular *1],
+npm error   status: null,
+npm error   signal: null,
+npm error   output: null,
+npm error   pid: 0,
+npm error   stdout: undefined,
+npm error   stderr: undefined
+npm error }
+npm error 
+npm error Node.js v25.4.0
+npm error
+npm error     at genericNodeError 
+(node:internal/errors:998:15)
+npm error     at wrappedFn (node:internal/errors:543:14)
+npm error     at checkExecSyncError 
+(node:child_process:925:11)
+npm error     at Object.execFileSync 
+(node:child_process:961:15)
+npm error     at validateBinaryVersion (D:\SEFTSTUDY\Ang
+ular\angular-starter-project\node_modules\esbuild\instal
+l.js:98:28)
+npm error     at D:\SEFTSTUDY\Angular\angular-starter-pr
+oject\node_modules\esbuild\install.js:283:5 {
+npm error   status: 1,
+npm error   signal: null,
+npm error   output: [
+npm error     null,
+npm error     Buffer(0) [Uint8Array] [],
+npm error     Buffer(1291) [Uint8Array] [
+npm error       110, 111, 100, 101,  58,  99, 104, 105, 
+108, 100,  95, 112,
+npm error       114, 111,  99, 101, 115, 115,  58,  57, 
+ 54,  52,  13,  10,
+npm error        32,  32,  32,  32, 116, 104, 114, 111, 
+119,  32, 101, 114,
+npm error       114,  59,  13,  10,  32,  32,  32,  32, 
+ 94,  13,  10,  13,
+npm error        10,  60, 114, 101, 102,  32,  42,  49, 
+ 62,  32,  69, 114,
+npm error       114, 111, 114,  58,  32, 115, 112,  97, 
+119, 110,  83, 121,
+npm error       110,  99,  32,  68,  58,  92,  83,  69, 
+ 70,  84,  83,  84,
+npm error        85,  68,  89,  92,  65, 110, 103, 117, 
+108,  97, 114,  92,
+npm error        97, 110, 103, 117,
+npm error       ... 1191 more items
+npm error     ]
+npm error   ],
+npm error   pid: 19400,
+npm error   stdout: Buffer(0) [Uint8Array] [],
+npm error   stderr: Buffer(1291) [Uint8Array] [
+npm error     110, 111, 100, 101,  58,  99, 104, 105, 
+108, 100,  95, 112,
+npm error     114, 111,  99, 101, 115, 115,  58,  57,  
+54,  52,  13,  10,
+npm error      32,  32,  32,  32, 116, 104, 114, 111, 
+119,  32, 101, 114,
+npm error     114,  59,  13,  10,  32,  32,  32,  32,  
+94,  13,  10,  13,
+npm error      10,  60, 114, 101, 102,  32,  42,  49,  
+62,  32,  69, 114,
+npm error     114, 111, 114,  58,  32, 115, 112,  97, 
+119, 110,  83, 121,
+npm error     110,  99,  32,  68,  58,  92,  83,  69,  
+70,  84,  83,  84,
+npm error      85,  68,  89,  92,  65, 110, 103, 117, 
+108,  97, 114,  92,
+npm error      97, 110, 103, 117,
+npm error     ... 1191 more items
+npm error   ]
+npm error }
+npm error
+npm error Node.js v25.4.0
+npm error A complete log of this run can be found in: C:
+\Users\kdang1\AppData\Local\npm-cache\_logs\2026-01-28T0
+2_55_52_191Z-debug-0.log

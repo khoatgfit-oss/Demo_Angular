@@ -1,0 +1,444 @@
+<div class="min-h-screen bg-[#f5f7fa] p-4 font-sans text-[#273444]">
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-4 bg-white p-4 border-b border-[#d3dce6]">
+        <h1 class="text-xl font-bold">Volume - Volume_200</h1>
+        <div class="flex items-center gap-2">
+            <button
+                class="px-4 py-1 text-sm border border-[#d3dce6] rounded bg-white hover:bg-[#f0f2f5] transition-colors"
+                data-tooltip="Edit Volume Configuration">Edit
+                Volumes</button>
+            <button
+                class="px-4 py-1 text-sm border border-[#d3dce6] rounded bg-white hover:bg-[#f0f2f5] transition-colors"
+                data-tooltip="Delete this Volume">Delete
+                Volumes</button>
+            <div class="w-px h-6 bg-[#d3dce6] mx-2"></div>
+            <button class="p-1 text-[#8492a6] hover:text-[#273444] hover:bg-[#f0f2f5] rounded transition-colors"
+                data-tooltip="Refresh">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" />
+                    <path d="M12 8V12" />
+                    <path d="M12 16H12.01" />
+                </svg>
+            </button>
+            <button class="p-1 text-[#8492a6] hover:text-[#273444] hover:bg-[#f0f2f5] rounded transition-colors"
+                data-tooltip="Help">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                    <path d="M16 21h5v-5" />
+                </svg>
+            </button>
+            <button class="p-1 text-[#8492a6] hover:text-[#273444] hover:bg-[#f0f2f5] rounded transition-colors"
+                data-tooltip="Settings">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                    <path d="M12 17h.01" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Info Panel -->
+    <div class="bg-white p-6 shadow-sm mb-6 border border-[#d3dce6]">
+        <div class="flex flex-wrap">
+            <!-- Donut Chart Area -->
+            <div class="w-1/4 pr-8 border-r border-[#d3dce6] flex flex-col items-center justify-center">
+                <div class="w-full text-left mb-4 text-sm font-semibold text-[#273444]">Capacity Usage</div>
+                <div class="flex gap-4 mb-4 text-xs">
+                    <div class="flex items-center"><span class="w-2 h-2 bg-[#1fb6ff] mr-1"></span> Used</div>
+                    <div class="flex items-center"><span class="w-2 h-2 bg-[#d3dce6] mr-1"></span> Free</div>
+                </div>
+                <div class="relative w-32 h-32">
+                    <svg viewBox="0 0 36 36" class="w-full h-full transform -rotate-90">
+                        <!-- Background Circle -->
+                        <path class="text-[#f5f7fa]"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none" stroke="#d3dce6" stroke-width="3" />
+                        <!-- Foreground Circle (Empty for 0 usage) -->
+                        <path class="text-[#1fb6ff]" stroke-dasharray="0, 100"
+                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none" stroke="currentColor" stroke-width="3" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Detail Grid -->
+            <div class="w-3/4 pl-8 grid grid-cols-3 gap-y-6 gap-x-8">
+                <div>
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">ID</div>
+                    <div class="text-sm font-medium">{{ volumeData.id }}</div>
+                </div>
+                <div>
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Used / Total</div>
+                    <div class="text-sm font-medium">{{ volumeData.used }} / {{ volumeData.total }}</div>
+                </div>
+                <div>
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Pool</div>
+                    <div class="text-sm font-medium text-[#1fb6ff] hover:underline cursor-pointer">{{ volumeData.pool }}
+                    </div>
+                </div>
+
+                <div class="col-span-1 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Volume Type</div>
+                    <div class="text-sm font-medium">{{ volumeData.volumeType }}</div>
+                </div>
+                <div class="col-span-1 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Capacity Saving</div>
+                    <div class="text-sm font-medium">{{ volumeData.capacitySaving }}</div>
+                </div>
+                <div class="col-span-1 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Capacity Saving Status</div>
+                    <div class="text-sm font-medium">{{ volumeData.capacitySavingStatus }}</div>
+                </div>
+
+                <div class="col-span-1 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Number of Assigned Servers</div>
+                    <div class="text-sm font-medium">{{ volumeData.assignedServers }}</div>
+                </div>
+                <div class="col-span-1 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Servers</div>
+                    <div class="text-sm font-medium">{{ volumeData.servers }}</div>
+                </div>
+                <div class="col-span-1 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Number of Snapshots</div>
+                    <div class="text-sm font-medium">{{ volumeData.snapshots }}</div>
+                </div>
+
+                <div class="col-span-3 border-t border-[#f5f7fa] pt-4">
+                    <div class="text-xs text-[#8492a6] font-medium mb-1">Volume Group</div>
+                    <div class="text-sm font-medium text-[#1fb6ff] hover:underline cursor-pointer">{{
+                        volumeData.volumeGroup }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mb-4 border-b border-[#d3dce6]">
+        <div class="flex gap-6">
+            <button class="pb-2 text-sm font-medium border-b-2"
+                [ngClass]="activeTab === 'performance' ? 'border-[#1fb6ff] text-[#273444]' : 'border-transparent text-[#8492a6] hover:text-[#273444]'"
+                (click)="activeTab = 'performance'">
+                Performance Monitor
+            </button>
+            <button class="pb-2 text-sm font-medium border-b-2"
+                [ngClass]="activeTab === 'snapshots' ? 'border-[#1fb6ff] text-[#273444]' : 'border-transparent text-[#8492a6] hover:text-[#273444]'"
+                (click)="activeTab = 'snapshots'">
+                Snapshots
+            </button>
+        </div>
+    </div>
+
+    <!-- Tab Content: Performance Monitor -->
+    <div *ngIf="activeTab === 'performance'">
+        <div class="mb-4">
+            <button class="px-3 py-1 text-xs border border-[#d3dce6] rounded bg-white text-[#8492a6]">Filter</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <!-- IOPS Chart -->
+            <div class="bg-white p-4 shadow-sm border border-[#d3dce6] relative">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#273444]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="font-medium text-[#273444]">IOPS</span>
+                    </div>
+                    <span *ngIf="chartHover['iops'].active" class="text-2xl text-[#d3dce6] font-light">Paused</span>
+                </div>
+                <button
+                    class="text-[10px] border border-[#d3dce6] px-2 py-0.5 rounded text-[#8492a6] mb-4 uppercase hover:bg-[#f0f2f5] hover:text-[#273444] transition-colors"
+                    data-tooltip="Download CSV">CSV
+                    Export</button>
+
+                <!-- Mock Chart -->
+                <div class="relative h-32 border-l border-b border-[#d3dce6] ml-2 mb-2" style="cursor: pointer;"
+                    (mousemove)="onChartMouseMove($event, 'iops')" (mouseenter)="onChartMouseLeave('iops')"
+                    (click)="onChartMouseMove($event, 'iops')">
+                    <!-- Grid lines -->
+                    <div class="absolute top-0 left-0 right-0 border-t border-[#f5f7fa] h-full"></div>
+                    <div class="absolute top-1/2 left-0 right-0 border-t border-[#f5f7fa] h-full"></div>
+
+                    <!-- Sparkline (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none"
+                        style="pointer-events: none;">
+                        <!-- Orange Line (Visual) -->
+                        <polyline fill="none" class="text-[#1fb6ff]" stroke="currentColor" stroke-width="2"
+                            points="0,80 10,85 20,70 30,75 40,60 50,65 60,90 70,50 80,60 90,80 100,70 110,75 120,60 130,65 140,80 150,70 160,75 170,85 180,90 190,80 200,95 210,80 220,85 230,70 240,65 250,70 260,60 270,65 280,70 290,60 300,50" />
+
+                        <!-- Purple Line (Visual) -->
+                        <polyline fill="none" class="text-[#1fb6ff] opacity-50" stroke="currentColor" stroke-width="1"
+                            points="0,90 20,85 40,80 60,95 80,90 100,85 120,90 140,95 160,85 180,80 200,90 220,95 240,85 260,90 280,95 300,85" />
+                    </svg>
+
+                    <!-- Crosshair Line -->
+                    <div *ngIf="chartHover['iops'].active" [style.left.px]="chartHover['iops'].x"
+                        class="absolute top-0 bottom-0 w-px bg-[#1fb6ff]"></div>
+
+                    <!-- Custom Tooltip -->
+                    <div *ngIf="chartHover['iops'].active" [style.left.px]="chartHover['iops'].x" class="chart-tooltip">
+                        <div class="font-medium">{{ chartHover['iops'].label }}</div>
+                        <div class="text-lg font-bold">{{ getFormattedValue('iops') }}</div>
+                        <div class="text-xs opacity-90">{{ chartHover['iops'].timestamp }}</div>
+                    </div>
+                </div>
+                <!-- X Axis Labels -->
+                <div class="flex justify-between text-[10px] text-[#8492a6] px-2">
+                    <span *ngFor="let label of getTimeLabels()">{{ label }}</span>
+                </div>
+                <!-- Legend -->
+                <div class="mt-2 flex gap-4 text-[10px]">
+                    <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#ff7849] mr-1"></span>
+                        Received: 0</div>
+                    <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#7e5bef] mr-1"></span>
+                        Completed: 7</div>
+                </div>
+                <div class="flex gap-4 text-[10px]">
+                    <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#1fb6ff] mr-1"></span> Upper
+                        Limit: 100</div>
+                    <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#273444] mr-1"></span> Lower
+                        Limit: 15</div>
+                </div>
+            </div>
+
+            <!-- Response Time Chart -->
+            <div class="bg-white p-4 shadow-sm border border-[#d3dce6]">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#273444]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="font-medium text-[#273444]">Response Time</span>
+                    </div>
+                    <span *ngIf="chartHover['responseTime'].active"
+                        class="text-2xl text-[#d3dce6] font-light">Paused</span>
+                </div>
+                <button
+                    class="text-[10px] border border-[#d3dce6] px-2 py-0.5 rounded text-[#8492a6] mb-4 uppercase">CSV
+                    Export</button>
+
+                <!-- Mock Chart -->
+                <div class="relative h-32 border-l border-b border-[#d3dce6] ml-2 mb-2" style="cursor: pointer;"
+                    (mousemove)="onChartMouseMove($event, 'responseTime')"
+                    (mouseleave)="onChartMouseLeave('responseTime')" (click)="onChartMouseMove($event, 'responseTime')">
+                    <!-- Grid lines -->
+                    <div class="absolute top-0 left-0 right-0 border-t border-[#f5f7fa] h-full"
+                        style="pointer-events: none;"></div>
+                    <div class="absolute top-1/2 left-0 right-0 border-t border-[#f5f7fa] h-full"
+                        style="pointer-events: none;"></div>
+
+                    <!-- Sparkline (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none"
+                        style="pointer-events: none;">
+                        <!-- Purple Line (Visual) -->
+                        <polyline fill="none" class="text-[#7e5bef]" stroke="currentColor" stroke-width="2"
+                            points="0,80 10,60 20,90 30,50 40,80 50,60 60,95 70,80 100,100 120,95 130,60 140,50 150,80 160,60 170,90 180,50 190,80 200,60 210,90 220,50 230,80 240,60 250,90 260,50 270,80 280,60 290,90 300,50" />
+                    </svg>
+
+                    <!-- Crosshair Line -->
+                    <div *ngIf="chartHover['responseTime'].active" [style.left.px]="chartHover['responseTime'].x"
+                        class="absolute top-0 bottom-0 w-px bg-[#1fb6ff]"></div>
+
+                    <!-- Custom Tooltip -->
+                    <div *ngIf="chartHover['responseTime'].active" [style.left.px]="chartHover['responseTime'].x"
+                        class="chart-tooltip">
+                        <div class="font-medium">{{ chartHover['responseTime'].label }}</div>
+                        <div class="text-lg font-bold">{{ getFormattedValue('responseTime') }}</div>
+                        <div class="text-xs opacity-90">{{ chartHover['responseTime'].timestamp }}</div>
+                    </div>
+                </div>
+                <div class="flex justify-between text-[10px] text-[#8492a6] px-2 pr-8">
+                    <span>14:13</span>
+                    <span>14:14</span>
+                    <span>14:15</span>
+                    <span>14:16</span>
+                    <span>14:17</span>
+                </div>
+                <div class="mt-2 flex gap-4 text-[10px]">
+                    <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#7e5bef] mr-1"></span> Actual
+                        Time: 736.00 μs</div>
+                </div>
+            </div>
+
+            <!-- Transfer Rate Chart (Partial view bottom) -->
+            <div class="bg-white p-4 shadow-sm border border-[#d3dce6] col-span-1">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-[#273444]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="font-medium text-[#273444]">Transfer Rate</span>
+                    </div>
+                    <span *ngIf="chartHover['transferRate'].active"
+                        class="text-2xl text-[#d3dce6] font-light">Paused</span>
+                </div>
+                <button
+                    class="text-[10px] border border-[#d3dce6] px-2 py-0.5 rounded text-[#8492a6] mb-4 uppercase">CSV
+                    Export</button>
+                <!-- Mock Chart -->
+                <div class="relative h-32 border-l border-b border-[#d3dce6] ml-2 mb-2" style="cursor: pointer;"
+                    (mousemove)="onChartMouseMove($event, 'transferRate')"
+                    (mouseleave)="onChartMouseLeave('transferRate')" (click)="onChartMouseMove($event, 'transferRate')">
+                    <!-- Grid lines -->
+                    <div class="absolute top-0 left-0 right-0 border-t border-[#f5f7fa] h-full"
+                        style="pointer-events: none;"></div>
+                    <div class="absolute top-1/2 left-0 right-0 border-t border-[#f5f7fa] h-full"
+                        style="pointer-events: none;"></div>
+
+                    <!-- Sparkline (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none"
+                        style="pointer-events: none;">
+                        <!-- Orange Line (Visual) -->
+                        <polyline fill="none" class="text-[#ff7849]" stroke="currentColor" stroke-width="2"
+                            points="0,40 20,35 40,30 60,45 80,40 100,20 120,40 140,45 160,35 180,30 200,40 220,45 240,35 260,30 280,40 300,45" />
+                    </svg>
+
+                    <!-- Crosshair Line -->
+                    <div *ngIf="chartHover['transferRate'].active" [style.left.px]="chartHover['transferRate'].x"
+                        class="absolute top-0 bottom-0 w-px bg-[#1fb6ff]"></div>
+
+                    <!-- Custom Tooltip -->
+                    <div *ngIf="chartHover['transferRate'].active" [style.left.px]="chartHover['transferRate'].x"
+                        class="chart-tooltip">
+                        <div class="font-medium">{{ chartHover['transferRate'].label }}</div>
+                        <div class="text-lg font-bold">{{ getFormattedValue('transferRate') }}</div>
+                        <div class="text-xs opacity-90">{{ chartHover['transferRate'].timestamp }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Content: Snapshots -->
+    <div *ngIf="activeTab === 'snapshots'">
+        <!-- Header Row -->
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-bold text-[#273444]">Snapshots</h2>
+            <button class="bg-[#0057b7] text-white px-4 py-1.5 text-sm font-medium rounded hover:bg-[#004494]">Create
+                Snapshots</button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="bg-[#f5f7fa] p-2 flex justify-between items-center mb-0">
+            <button class="flex items-center gap-1 text-[#475260] hover:text-[#273444] text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
+                </svg>
+                Filter
+            </button>
+
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex items-center gap-2 text-sm text-[#273444] bg-white border border-[#d3dce6] px-3 py-1 rounded hover:bg-gray-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                        <line x1="9" y1="21" x2="9" y2="9" />
+                    </svg>
+                    Customize columns <span class="font-bold ml-1">6 / 6</span>
+                </button>
+                <button class="text-sm text-[#8492a6] disabled cursor-not-allowed">Delete Snapshots</button>
+                <button class="text-[#8492a6] hover:text-[#273444]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="1" />
+                        <circle cx="12" cy="5" r="1" />
+                        <circle cx="12" cy="19" r="1" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Selection Row -->
+        <div class="bg-white border text-sm text-[#475260] p-2 flex items-center gap-2 border-[#d3dce6] border-b-0">
+            <input type="checkbox" class="ml-2 w-4 h-4 rounded border-gray-300 text-[#0057b7] focus:ring-[#0057b7]">
+            <span class="text-xs font-medium">ALL (0)</span>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-white border border-[#d3dce6] shadow-sm mb-4">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-white border-b border-[#d3dce6] text-xs font-medium text-[#273444]">
+                        <th class="w-10 py-3 px-4 border-r border-[#f0f2f5]"><input type="checkbox"
+                                class="w-4 h-4 rounded border-gray-300"></th>
+                        <th class="py-3 px-4 border-r border-[#f0f2f5]">ID</th>
+                        <th class="py-3 px-4 border-r border-[#f0f2f5]">Created Date</th>
+                        <th class="py-3 px-4 border-r border-[#f0f2f5]">Status</th>
+                        <th class="py-3 px-4 border-r border-[#f0f2f5]">Volume ID</th>
+                        <th class="py-3 px-4 border-r border-[#f0f2f5]">Snapshot Group Name</th>
+                        <th class="py-3 px-4">Remaining Retention Time (hours)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Empty State -->
+                    <tr>
+                        <td colspan="7" class="py-12 text-center">
+                            <div class="flex flex-col items-center justify-center text-[#8492a6]">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2 opacity-50" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                                </svg>
+                                <span class="text-sm">No data to display.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer / Pagination -->
+        <div class="flex justify-between items-center text-xs text-[#273444] mt-4 border-t border-[#d3dce6] pt-4">
+            <div class="flex items-center gap-2">
+                <span>Show</span>
+                <select
+                    class="border border-[#d3dce6] bg-white rounded px-2 py-1 focus:outline-none focus:border-[#0057b7]">
+                    <option>25</option>
+                    <option>50</option>
+                    <option>100</option>
+                </select>
+                <span>Rows</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-[#8492a6]">
+                <button disabled class="hover:text-[#273444] disabled:opacity-50"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                        <line x1="19" y1="5" x2="19" y2="19" />
+                    </svg></button> <!-- First -->
+                <button disabled class="hover:text-[#273444] disabled:opacity-50"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg></button> <!-- Prev -->
+                <span class="text-[#273444] font-medium">1 / 1</span>
+                <button disabled class="hover:text-[#273444] disabled:opacity-50"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg></button> <!-- Next -->
+                <button disabled class="hover:text-[#273444] disabled:opacity-50"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                        <line x1="5" y1="19" x2="5" y2="5" />
+                    </svg></button> <!-- Last -->
+            </div>
+        </div>
+    </div>
+</div>
